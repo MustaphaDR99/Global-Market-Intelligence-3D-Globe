@@ -32,13 +32,15 @@ class MasterDataLoader:
         return self._raw
 
     def available_cities(self) -> list[str]:
-        return list(self._ensure_loaded().columns)
+        df = self._ensure_loaded()
+        return [col[: -len("_Price")] for col in df.columns if col.endswith("_Price")]
 
     def load_city(self, city: str) -> PriceSeries:
         df = self._ensure_loaded()
-        if city not in df.columns:
+        column = f"{city}_Price"
+        if column not in df.columns:
             raise KeyError(f"{city!r} not found. Available cities: {self.available_cities()}")
-        series = df[city].dropna()
+        series = df[column].dropna()
         return PriceSeries(city=city, prices=series)
 
     def load_all(self) -> dict[str, PriceSeries]:

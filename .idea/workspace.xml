@@ -5,7 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9b3b64f9-959a-41b3-b929-3120a84b7643" name="Changes" comment="api key">
+      <change afterPath="$PROJECT_DIR$/globe_forecast/baseline/arima_mc.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/globe_forecast/tests/test_arima_mc.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/globe_forecast/tests/test_arima_mc_regression.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/GlobalMarketPipelineProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/GlobalMarketPipelineProject.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/data/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/data/loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/predictions.py" beforeDir="false" afterPath="$PROJECT_DIR$/predictions.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,8 +25,78 @@
       </list>
     </option>
   </component>
+  <component name="FlaskConsoleOptions" custom-start-script="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass">
+    <envs>
+      <env key="FLASK_APP" value="app" />
+    </envs>
+    <option name="myCustomStartScript" value="import sys; print('Python %s on %s' % (sys.version, sys.platform)); sys.path.extend([WORKING_DIR_AND_PYTHON_PATHS])&#10;from flask.cli import ScriptInfo, NoAppException&#10;for module in [&quot;main.py&quot;, &quot;wsgi.py&quot;, &quot;app.py&quot;]:&#10;    try: locals().update(ScriptInfo(app_import_path=module, create_app=None).load_app().make_shell_context()); print(&quot;\nFlask App: %s&quot; % app.import_name); break&#10;    except NoAppException: pass" />
+    <option name="myEnvs">
+      <map>
+        <entry key="FLASK_APP" value="app" />
+      </map>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0749945619110626" />
+      <entry key="MS500" value="2.1514388049811353" />
+      <entry key="S2" value="6.881151070093886" />
+      <entry key="S5" value="11.879953997461298" />
+      <entry key="S10" value="17.66169126550147" />
+      <entry key="S30" value="29.239292773983603" />
+      <entry key="S60" value="34.69986192489835" />
+      <entry key="M2" value="38.11943032718128" />
+      <entry key="M5" value="43.80716146276134" />
+      <entry key="M10" value="58.96824946669385" />
+      <entry key="M15" value="72.71298650505683" />
+      <entry key="M30" value="97.11775608399901" />
+      <entry key="H1" value="115.83407044483803" />
+      <entry key="H2" value="127.48300138017451" />
+      <entry key="H4" value="133.98972991282807" />
+      <entry key="D1" value="139.7949833786734" />
+      <entry key="W1" value="140.82693486615833" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="1.4537857587428138E-239" />
+      <entry key="S5" value="2.9174281162336357E-96" />
+      <entry key="S10" value="1.7080480427182662E-48" />
+      <entry key="S30" value="1.19538964143486E-16" />
+      <entry key="S60" value="1.098429838458447E-8" />
+      <entry key="M2" value="1.117057913779792E-4" />
+      <entry key="M5" value="0.034312211283877514" />
+      <entry key="M10" value="0.25340349496807346" />
+      <entry key="M15" value="0.5006058977845902" />
+      <entry key="M30" value="0.9966472831754248" />
+      <entry key="H1" value="1.410432682009471" />
+      <entry key="H2" value="1.679123520052076" />
+      <entry key="H4" value="1.832437517143933" />
+      <entry key="D1" value="1.971027823294985" />
+      <entry key="W1" value="1.9958347648768109" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.0316962230968598" />
+      <entry key="MS500" value="2.1346474645233777" />
+      <entry key="S2" value="6.867344077098883" />
+      <entry key="S5" value="11.870239007528106" />
+      <entry key="S10" value="17.654440060577674" />
+      <entry key="S30" value="29.23528731573357" />
+      <entry key="S60" value="34.69748352970472" />
+      <entry key="M2" value="38.117944142125495" />
+      <entry key="M5" value="43.8365614276789" />
+      <entry key="M10" value="59.21352308051518" />
+      <entry key="M15" value="73.20521471089967" />
+      <entry key="M30" value="98.10780372652624" />
+      <entry key="H1" value="117.24032899114626" />
+      <entry key="H2" value="129.15977272091757" />
+      <entry key="H4" value="135.8209182104921" />
+      <entry key="D1" value="141.7657922043464" />
+      <entry key="W1" value="142.82273807259023" />
+    </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 1
@@ -36,6 +112,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "Python.3_dimensional_globe.executor": "Run",
     "Python.analytics.executor": "Run",
+    "Python.capture_golden_baseline.executor": "Run",
     "Python.main.executor": "Run",
     "Python.pipeline.executor": "Run",
     "Python.predictions.executor": "Run",
@@ -53,6 +130,8 @@
     "node.js.selected.package.tslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
     "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyWorkspaceStructureConfigurable",
+    "settings.editor.splitter.proportion": "0.25583982",
     "vue.rearranger.settings.migration": "true"
   }
 }]]></component>
@@ -69,7 +148,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+        <option value="bundled-js-predefined-d6986cc7102b-56aff7b04f6f-JavaScript-PY-263.7307.351" />
+        <option value="bundled-python-sdk-342d7f33e45b-e0583fc556d1-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.7307.351" />
       </set>
     </attachedChunks>
   </component>
@@ -93,6 +173,10 @@
       <workItem from="1791473970849" duration="3000" />
       <workItem from="1791559984165" duration="98000" />
       <workItem from="1793561107584" duration="1000000" />
+      <workItem from="1795884998218" duration="23025000" />
+      <workItem from="1796230994034" duration="125000" />
+      <workItem from="1796231196095" duration="132000" />
+      <workItem from="1796231374351" duration="2936000" />
     </task>
     <task id="LOCAL-00001" summary="api key">
       <option name="closed" value="true" />
@@ -113,12 +197,13 @@
     <option name="LAST_COMMIT_MESSAGE" value="api key" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$analytics.coverage" NAME="analytics Coverage Results" MODIFIED="1777831698170" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$capture_golden_baseline.coverage" NAME="capture_golden_baseline Coverage Results" MODIFIED="1796233242191" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$main.coverage" NAME="main Coverage Results" MODIFIED="1777832003183" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$pipeline.coverage" NAME="pipeline Coverage Results" MODIFIED="1777831689275" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$main.coverage" NAME="main Coverage Results" MODIFIED="1783012890206" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$3_dimensional_globe.coverage" NAME="3_dimensional_globe Coverage Results" MODIFIED="1777833434636" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$pipeline.coverage" NAME="pipeline Coverage Results" MODIFIED="1778254142032" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$analytics.coverage" NAME="analytics Coverage Results" MODIFIED="1777831698170" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$pipeline.coverage" NAME="pipeline Coverage Results" MODIFIED="1777831689275" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$predictions.coverage" NAME="predictions Coverage Results" MODIFIED="1777831701538" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
