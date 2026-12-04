@@ -5,13 +5,14 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9b3b64f9-959a-41b3-b929-3120a84b7643" name="Changes" comment="api key">
-      <change afterPath="$PROJECT_DIR$/globe_forecast/baseline/arima_mc.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/globe_forecast/tests/test_arima_mc.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/globe_forecast/tests/test_arima_mc_regression.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/GlobalMarketPipelineProject.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/GlobalMarketPipelineProject.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baseline_backtest.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/globe_forecast/evaluation/pinball_loss.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/globe_forecast/evaluation/walk_forward.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/globe_forecast/tests/test_evaluation.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/data/loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/data/loader.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/predictions.py" beforeDir="false" afterPath="$PROJECT_DIR$/predictions.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/models/base.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/models/base.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/pipeline.py" beforeDir="false" afterPath="$PROJECT_DIR$/pipeline.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -41,61 +42,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0749945619110626" />
-      <entry key="MS500" value="2.1514388049811353" />
-      <entry key="S2" value="6.881151070093886" />
-      <entry key="S5" value="11.879953997461298" />
-      <entry key="S10" value="17.66169126550147" />
-      <entry key="S30" value="29.239292773983603" />
-      <entry key="S60" value="34.69986192489835" />
-      <entry key="M2" value="38.11943032718128" />
-      <entry key="M5" value="43.80716146276134" />
-      <entry key="M10" value="58.96824946669385" />
-      <entry key="M15" value="72.71298650505683" />
-      <entry key="M30" value="97.11775608399901" />
-      <entry key="H1" value="115.83407044483803" />
-      <entry key="H2" value="127.48300138017451" />
-      <entry key="H4" value="133.98972991282807" />
-      <entry key="D1" value="139.7949833786734" />
-      <entry key="W1" value="140.82693486615833" />
+      <entry key="MS100" value="1.0034242410988907" />
+      <entry key="MS500" value="1.3213015843673437" />
+      <entry key="S2" value="1.753026162711559" />
+      <entry key="S5" value="1.9224017687473207" />
+      <entry key="S10" value="2.1448924132338556" />
+      <entry key="S30" value="3.0082248047100255" />
+      <entry key="S60" value="3.8650652364446874" />
+      <entry key="M2" value="4.693081552677889" />
+      <entry key="M5" value="8.321511754341214" />
+      <entry key="M10" value="23.21163194914558" />
+      <entry key="M15" value="37.945767912302344" />
+      <entry key="M30" value="66.53151973419318" />
+      <entry key="H1" value="114.78740049021751" />
+      <entry key="H2" value="238.06322510520923" />
+      <entry key="H4" value="419.7030096268934" />
+      <entry key="D1" value="796.3016662467244" />
+      <entry key="W1" value="936.9655938044322" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.4537857587428138E-239" />
-      <entry key="S5" value="2.9174281162336357E-96" />
-      <entry key="S10" value="1.7080480427182662E-48" />
-      <entry key="S30" value="1.19538964143486E-16" />
-      <entry key="S60" value="1.098429838458447E-8" />
-      <entry key="M2" value="1.117057913779792E-4" />
-      <entry key="M5" value="0.034312211283877514" />
-      <entry key="M10" value="0.25340349496807346" />
-      <entry key="M15" value="0.5006058977845902" />
-      <entry key="M30" value="0.9966472831754248" />
-      <entry key="H1" value="1.410432682009471" />
-      <entry key="H2" value="1.679123520052076" />
-      <entry key="H4" value="1.832437517143933" />
-      <entry key="D1" value="1.971027823294985" />
-      <entry key="W1" value="1.9958347648768109" />
+      <entry key="MS100" value="1.866699875791109E-21" />
+      <entry key="MS500" value="7.148499641228083E-5" />
+      <entry key="S2" value="0.0919504216159836" />
+      <entry key="S5" value="0.3849652159079068" />
+      <entry key="S10" value="0.6204556518462112" />
+      <entry key="S30" value="0.8529107370658048" />
+      <entry key="S60" value="0.9235316743643832" />
+      <entry key="M2" value="0.9611000311825532" />
+      <entry key="M5" value="1.0087708470500765" />
+      <entry key="M10" value="1.1487769923856461" />
+      <entry key="M15" value="1.2854016185277672" />
+      <entry key="M30" value="1.5460657499838093" />
+      <entry key="H1" value="1.9132823738441134" />
+      <entry key="H2" value="2.6850176765153724" />
+      <entry key="H4" value="3.751855271550043" />
+      <entry key="D1" value="6.398943392920499" />
+      <entry key="W1" value="7.710057925919371" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0316962230968598" />
-      <entry key="MS500" value="2.1346474645233777" />
-      <entry key="S2" value="6.867344077098883" />
-      <entry key="S5" value="11.870239007528106" />
-      <entry key="S10" value="17.654440060577674" />
-      <entry key="S30" value="29.23528731573357" />
-      <entry key="S60" value="34.69748352970472" />
-      <entry key="M2" value="38.117944142125495" />
-      <entry key="M5" value="43.8365614276789" />
-      <entry key="M10" value="59.21352308051518" />
-      <entry key="M15" value="73.20521471089967" />
-      <entry key="M30" value="98.10780372652624" />
-      <entry key="H1" value="117.24032899114626" />
-      <entry key="H2" value="129.15977272091757" />
-      <entry key="H4" value="135.8209182104921" />
-      <entry key="D1" value="141.7657922043464" />
-      <entry key="W1" value="142.82273807259023" />
+      <entry key="MS100" value="0.004188645213044705" />
+      <entry key="MS500" value="0.4071770928934124" />
+      <entry key="S2" value="1.3010691608500724" />
+      <entry key="S5" value="1.9091718309386512" />
+      <entry key="S10" value="2.4836577663115986" />
+      <entry key="S30" value="3.7224340416433295" />
+      <entry key="S60" value="4.700944209463426" />
+      <entry key="M2" value="5.6014758743733495" />
+      <entry key="M5" value="9.302845528278725" />
+      <entry key="M10" value="24.338093009835905" />
+      <entry key="M15" value="39.21091531318629" />
+      <entry key="M30" value="68.06231475019469" />
+      <entry key="H1" value="116.68842553260268" />
+      <entry key="H2" value="240.73618350801712" />
+      <entry key="H4" value="423.44457014927366" />
+      <entry key="D1" value="802.6975851054626" />
+      <entry key="W1" value="944.6751627340692" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,35 +107,35 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JavaScript Debug.global_market_globe.html.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.3_dimensional_globe.executor": "Run",
-    "Python.analytics.executor": "Run",
-    "Python.capture_golden_baseline.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.pipeline.executor": "Run",
-    "Python.predictions.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/Users/macbookpro/PycharmProjects/Global-Market-Intelligence-3D-Globe",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyWorkspaceStructureConfigurable",
-    "settings.editor.splitter.proportion": "0.25583982",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JavaScript Debug.global_market_globe.html.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.3_dimensional_globe.executor&quot;: &quot;Run&quot;,
+    &quot;Python.analytics.executor&quot;: &quot;Run&quot;,
+    &quot;Python.capture_golden_baseline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.pipeline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.predictions.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/macbookpro/PycharmProjects/Global-Market-Intelligence-3D-Globe&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.interpreter.PyWorkspaceStructureConfigurable&quot;,
+    &quot;settings.editor.splitter.proportion&quot;: &quot;0.25583982&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager">
     <configuration name="global_market_globe.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/Global-Market-Intelligence-3D-Globe/global_market_globe.html" useBuiltInWebServerPort="true">
       <method v="2" />
@@ -176,7 +177,8 @@
       <workItem from="1795884998218" duration="23025000" />
       <workItem from="1796230994034" duration="125000" />
       <workItem from="1796231196095" duration="132000" />
-      <workItem from="1796231374351" duration="2936000" />
+      <workItem from="1796231374351" duration="12616000" />
+      <workItem from="1796417405262" duration="2863000" />
     </task>
     <task id="LOCAL-00001" summary="api key">
       <option name="closed" value="true" />

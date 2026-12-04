@@ -45,7 +45,7 @@ MARKET_CONFIG = {
 }
 
 
-def fetch_regional_data(config, period="5y"):
+def fetch_regional_data(config, period="15y"):
     """Fetches and merges all data for a specific market configuration."""
     print(f"--- Synchronizing Global Markets ({period}) ---")
 

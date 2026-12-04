@@ -78,10 +78,20 @@ class PriceSeries:
         truncated = self._prices[self._prices.index <=cutoff_ts]
         if truncated.empty:
             raise ValueError(
-                f"as_of({cutoff}) leavesno observations for {self._city!r} "
+                f"as_of({cutoff}) leaves no observations for {self._city!r} "
                 f"(series starts {self._prices.index.min().date()})"
             )
         return PriceSeries(self._city, truncated)
+
+    def tail(self, n: int) -> "PriceSeries":
+        """Return a new PriceSeries containing only the last n observations.
+        Used to enforce a fixed-length ROLLING window (as opposed to as_of(),
+        which keeps everything up to a cutoff, an expanding window)."""
+        if n > len(self._prices):
+            raise ValueError(
+                f"tail({n}) requested but {self._city!r} only has {len(self)} observations."
+            )
+        return PriceSeries(self._city, self._prices.iloc[-n:])
 
     def __len__(self) -> int:
         return len(self._prices)
