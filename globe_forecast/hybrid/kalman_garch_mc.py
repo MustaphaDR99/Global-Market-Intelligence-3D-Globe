@@ -1,0 +1,67 @@
+
+
+from __future__ import annotations
+from statsmodels.tsa.arima_model import ARIMA
+
+from globe_forecast.models.base import ForecastModel, ForecastResult, PriceSeries
+from globe_forecast.hybrid.kalman_filter import KalmanLocalLevelFilter
+
+class HybridKalmanGarchMC(ForecastModel):
+    """Hybrid forecasting pipeline: Kalman -> ARIMA -> GRJ-GARCH -> Monte Carlo."""
+
+    def __init__(self, arima_order: tuple[int, int, int] = (1, 1, 1)) -> None:
+        self._arima_order = arima_order
+        self._reset_state()
+
+    def _reset_state(self) -> None:
+        self._kalman: KalmanLocalLevelFilter | None = None
+        self._raw_prices: PriceSeries | None = None  # kept for ARIMA-coefficient diagnostics
+        self._filtered_prices: PriceSeries | None = None
+        self._fitted_arima = None
+        self._city: str | None = None
+        self._origin_date = None
+
+    def fit(self, train_prices: PriceSeries) -> None:
+        """
+        Stage 1: Kalman-filter the training window; see KalmanLocalLevelFilter docstring)
+        Stage 2: fit ARIMA on the filtered series
+        """
+        self._reset_state()
+        self._raw_prices = train_prices
+
+        self._kalman = KalmanLocalLevelFilter()
+        self._filtered_prices = self._kalman.fit_transform(train_prices)
+
+        values_only = self._filtered_prices.prices.reset_index(drop=True)
+        model = ARIMA(values_only, order=self._arima_order)
+        self._fitted_arima = model.fit()
+
+        self._city = train_prices.city
+        self._origin_date = train_prices.dates.max().date()
+
+    def forecast(self, horizon: int, quantile_levels) -> ForecastResult:
+        """
+        Not yet implemented: required GRJ-GARCH conditional volatility
+        """
+        raise NotImplementedError(
+            "HybridKalmanGarchMonteCarlo.forecast() requires the GJR-GARCH "
+            "and Monte Carlo stages, not yet implemented."
+        )
+
+    @property
+    def estimated_kalman_q(self) -> float:
+        """Kalman filter's estimated process noise variance, exposed for diagnostics."""
+        return self._kalman.estimated_q
+
+    @property
+    def estimated_kalman_r(self) -> float:
+        """Kalman filter's estimated measurement noise variance, exposed for diagnostics."""
+        return self._kalman.estimated_r
+
+    @property
+    def arima_params(self):
+        """Fitted ARIMA parameters (on the filtered series) for computing against a raw-series
+           ARIMA fit on the same window
+        """
+        return self._fitted_arima.params
+
