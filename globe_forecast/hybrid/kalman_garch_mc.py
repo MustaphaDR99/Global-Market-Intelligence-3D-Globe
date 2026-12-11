@@ -1,7 +1,16 @@
+"""
+Wiring Kalman + ARIMA + GRJ-GARCH + Monte Carlo
 
+Pipeline: raw prices -> Kalman filter (denoise) -> ARIMA (mean forecast)
+-> GRJ-GARCH (conditional volatility) -> Monte Carlo (quantile simulation)
+
+This stage implements the first two pipeline steps in fit(): Kalman
+filtering, then ARIMA fit on the filtered series. GRJ-GARCH and Monte Carlo
+are not yet implemented.
+"""
 
 from __future__ import annotations
-from statsmodels.tsa.arima_model import ARIMA
+from statsmodels.tsa.arima.model import ARIMA
 
 from globe_forecast.models.base import ForecastModel, ForecastResult, PriceSeries
 from globe_forecast.hybrid.kalman_filter import KalmanLocalLevelFilter
@@ -47,6 +56,9 @@ class HybridKalmanGarchMC(ForecastModel):
             "HybridKalmanGarchMonteCarlo.forecast() requires the GJR-GARCH "
             "and Monte Carlo stages, not yet implemented."
         )
+
+
+    # --- Diagnostics, not part of the ForecastModel contract ---
 
     @property
     def estimated_kalman_q(self) -> float:

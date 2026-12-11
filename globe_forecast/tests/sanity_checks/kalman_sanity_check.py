@@ -6,17 +6,21 @@ Checks:
   If it is indistinguishable from the raw series, R collapsed to ~0.
 """
 
+from pathlib import Path
 import matplotlib.pyplot as plt
 
 from globe_forecast.data.loader import MasterDataLoader
 from globe_forecast.models.base import PriceSeries
 from globe_forecast.hybrid.kalman_filter import KalmanLocalLevelFilter
 
-CITY = "London" # Can be changed to another city
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+CSV_PATH = PROJECT_ROOT / "master_market_data.csv"
+
+CITY = "New_York" # Can be changed to another city
 WINDOW_SIZE = 756 # same rolling window size as baseline_backtest.py
 
 def main() -> None:
-    loader = MasterDataLoader("master_market_data.csv")
+    loader = MasterDataLoader(str(CSV_PATH))
     full_series = loader.load_city(CITY)
 
     # We use just the first WINDOW_SIZE observations with a plain slice.

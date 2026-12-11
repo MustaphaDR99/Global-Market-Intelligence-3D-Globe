@@ -9,8 +9,8 @@ def csv_file(tmp_path):
     df = pd.DataFrame(
         {
             "Date": pd.date_range("2024-01-01", periods=5, freq="D"),
-            "London": [100.0, 101.0, 102.0, 101.5, 103.0],
-            "New_York": [4500.0, 4510.0, 4505.0, 4520.0, 4530.0],
+            "London_Price": [100.0, 101.0, 102.0, 101.5, 103.0],
+            "New_York_Price": [4500.0, 4510.0, 4505.0, 4520.0, 4530.0],
         }
     )
     path = tmp_path / "master_market_data.csv"
