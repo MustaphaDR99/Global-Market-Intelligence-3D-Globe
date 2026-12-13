@@ -15,7 +15,7 @@ from globe_forecast.hybrid.kalman_garch_mc import HybridKalmanGarchMC
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CSV_PATH = PROJECT_ROOT / "master_market_data.csv"
 
-CITY = "New_York" # Can be changed to another index
+CITY = "Tokyo" # Can be changed to another index
 WINDOW_SIZE = 756
 ARIMA_ORDER = (1, 1, 1)
 

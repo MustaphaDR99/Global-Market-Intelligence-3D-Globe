@@ -58,6 +58,7 @@ class HybridKalmanGarchMC(ForecastModel):
         )
 
 
+
     # --- Diagnostics, not part of the ForecastModel contract ---
 
     @property
@@ -77,3 +78,8 @@ class HybridKalmanGarchMC(ForecastModel):
         """
         return self._fitted_arima.params
 
+    def forecast_arima_only(self, horizon: int):
+        """ARIMA's own point forecast over 'horizon' steps,
+        before any GARCH/MC adjustment. Used to compare raw vs filtered forecats
+        directly."""
+        return self._fitted_arima.forecast(steps=horizon)

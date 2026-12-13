@@ -16,7 +16,7 @@ from globe_forecast.hybrid.kalman_filter import KalmanLocalLevelFilter
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CSV_PATH = PROJECT_ROOT / "master_market_data.csv"
 
-CITY = "New_York" # Can be changed to another city
+CITY = "Paris" # Can be changed to another city
 WINDOW_SIZE = 756 # same rolling window size as baseline_backtest.py
 
 def main() -> None:
