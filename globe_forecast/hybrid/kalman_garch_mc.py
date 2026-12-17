@@ -12,8 +12,12 @@ are not yet implemented.
 from __future__ import annotations
 from statsmodels.tsa.arima.model import ARIMA
 
+import numpy as np
+import pandas as pd
 from globe_forecast.models.base import ForecastModel, ForecastResult, PriceSeries
 from globe_forecast.hybrid.kalman_filter import KalmanLocalLevelFilter
+from globe_forecast.hybrid.gjr_garch import GJRGarchVolatilityModel
+
 
 class HybridKalmanGarchMC(ForecastModel):
     """Hybrid forecasting pipeline: Kalman -> ARIMA -> GRJ-GARCH -> Monte Carlo."""
@@ -27,8 +31,10 @@ class HybridKalmanGarchMC(ForecastModel):
         self._raw_prices: PriceSeries | None = None  # kept for ARIMA-coefficient diagnostics
         self._filtered_prices: PriceSeries | None = None
         self._fitted_arima = None
+        self._arima_residuals: pd.Series | None = None
         self._city: str | None = None
         self._origin_date = None
+        self._garch_model: GJRGarchVolatilityModel | None = None
 
     def fit(self, train_prices: PriceSeries) -> None:
         """
@@ -44,6 +50,10 @@ class HybridKalmanGarchMC(ForecastModel):
         values_only = self._filtered_prices.prices.reset_index(drop=True)
         model = ARIMA(values_only, order=self._arima_order)
         self._fitted_arima = model.fit()
+        raw_residuals = self._fitted_arima.resid.dropna()
+        burn_in = self._fitted_arima.loglikelihood_burn # usually 1 for ARIMA(1,1,1)
+        self._arima_residuals = raw_residuals.iloc[burn_in:]
+        self._garch_model = GJRGarchVolatilityModel().fit(self._arima_residuals)
 
         self._city = train_prices.city
         self._origin_date = train_prices.dates.max().date()
@@ -53,8 +63,7 @@ class HybridKalmanGarchMC(ForecastModel):
         Not yet implemented: required GRJ-GARCH conditional volatility
         """
         raise NotImplementedError(
-            "HybridKalmanGarchMonteCarlo.forecast() requires the GJR-GARCH "
-            "and Monte Carlo stages, not yet implemented."
+            "HybridKalmanGarchMonteCarlo.forecast() requires Monte Carlo stages, not yet implemented."
         )
 
 
@@ -78,8 +87,30 @@ class HybridKalmanGarchMC(ForecastModel):
         """
         return self._fitted_arima.params
 
+    @property
+    def arima_residuals(self) -> pd.Series:
+        return self._arima_residuals
+
+    @property
+    def garch_params(self) -> dict:
+        return {
+            "omega": self._garch_model.estimated_omega,
+            "alpha": self._garch_model.estimated_alpha,
+            "gamma": self._garch_model.estimated_gamma,
+            "beta": self._garch_model.estimated_beta,
+            "nu": self._garch_model.estimated_nu,
+            "persistence": self._garch_model.persistence,
+        }
+
+    @property
+    def garch_in_sample_volatility(self) -> pd.Series:
+        return self._garch_model.in_sample_volatility
+
     def forecast_arima_only(self, horizon: int):
         """ARIMA's own point forecast over 'horizon' steps,
         before any GARCH/MC adjustment. Used to compare raw vs filtered forecats
         directly."""
         return self._fitted_arima.forecast(steps=horizon)
+
+    def forecast_garch_volatility(self, horizon: int) -> np.ndarray:
+        return self._garch_model.forecast_volatility(horizon)

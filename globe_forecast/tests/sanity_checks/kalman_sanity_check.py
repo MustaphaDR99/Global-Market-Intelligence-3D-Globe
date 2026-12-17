@@ -1,6 +1,6 @@
 """
 Checks:
-- Q (process noise) and R (measurement noise) aren't degenrate (~0)
+- Q (process noise) and R (measurement noise) aren't degenerate (~0)
 - Visually, filtered line should look like a smoothed version of the raw line.
   Tracking it closely but with the day-today jitter damped out. Otherwise, Q collapsed to ~0.
   If it is indistinguishable from the raw series, R collapsed to ~0.

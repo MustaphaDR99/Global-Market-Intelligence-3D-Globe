@@ -46,7 +46,7 @@ class PriceSeries:
             raise ValueError(f"PriceSeries for {city!r} contains non-positive prices"
                              f"(breaks log-returns)."
             )
-        if not prices.index.is_monotonic_increasing:
+        if not prices.index.is_monotonic_increasing or not prices.index.is_unique:
             raise ValueError(f"PriceSeries for {city!r} index is not sorted in ascending order.")
 
         self._city = city
