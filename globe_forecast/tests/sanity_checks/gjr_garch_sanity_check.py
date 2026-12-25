@@ -17,7 +17,7 @@ from globe_forecast.hybrid.kalman_garch_mc import HybridKalmanGarchMC
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 CSV_PATH = PROJECT_ROOT / "master_market_data.csv"
 
-CITY = "London" # Can be changed to another city
+CITY = "New_York" # Can be changed to another city
 WINDOW_SIZE = 756
 
 def main() -> None:
@@ -70,7 +70,7 @@ def main() -> None:
     ax.plot(residuals.values, color="steelblue", linewidth=0.8, label="ARIMA residual")
     ax.fill_between(
         range(len(residuals)),
-        -2 * in_sample_vol.values,
+        (-2) * in_sample_vol.values,
         2 * in_sample_vol.values,
         color="orange", alpha=0.25, label="±2 x fitted conditional volatility",
     )

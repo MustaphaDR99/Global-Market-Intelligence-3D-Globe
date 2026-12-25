@@ -47,9 +47,7 @@ class GJRGarchVolatilityModel:
             residuals,
             mean="Zero",
             vol="GARCH",
-            p=self._p,
-            o=self._o,
-            q=self._q,
+            p=self._p, o=self._o, q=self._q,
             dist=self._dist,
             rescale=True,
         )

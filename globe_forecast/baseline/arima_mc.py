@@ -66,10 +66,10 @@ class BaselineArimaMonteCarlo(ForecastModel):
         """ Shared GBM simulation grid, used by both forecast() and monte_carlo_summary()
         (it is richer in output for the live globe) so the simulation logic exists in exactly one place."""
         sims = self._n_simulations
-        paths = np.zeros((horizon, sims))
+        paths = np.zeros((horizon + 1, sims))
         paths[0] = self._s0
         # Loop through each day and applies the Geometric Brownian Motion formula
-        for t in range(1, horizon):
+        for t in range(1, horizon + 1):
             z = np.random.standard_normal(sims)
             paths[t] = paths[t - 1] * np.exp(
                 (self._mu_daily - 0.5 * self._sigma_daily ** 2) + self._sigma_daily * z

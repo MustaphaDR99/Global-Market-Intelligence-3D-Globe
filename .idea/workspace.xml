@@ -5,12 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="9b3b64f9-959a-41b3-b929-3120a84b7643" name="Changes" comment="api key">
-      <change afterPath="$PROJECT_DIR$/globe_forecast/hybrid/gjr_garch.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/gjr_garch_sanity_check.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/hybrid/kalman_garch_mc.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/hybrid/kalman_garch_mc.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/models/base.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/models/base.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/kalman_sanity_check.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/kalman_sanity_check.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/baseline/arima_mc.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/baseline/arima_mc.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/baseline_backtest_summary.csv" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/baseline_backtest_summary.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/hybrid/gjr_garch.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/hybrid/gjr_garch.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/fixtures/expected_baseline_output.json" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/fixtures/expected_baseline_output.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/fixtures/new_york_price_snapshot.csv" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/fixtures/new_york_price_snapshot.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/gjr_garch_sanity_check.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/gjr_garch_sanity_check.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -41,61 +42,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0042157352988454" />
-      <entry key="MS500" value="1.3349459006069602" />
-      <entry key="S2" value="1.7607529878318333" />
-      <entry key="S5" value="1.8963909571292508" />
-      <entry key="S10" value="1.9467792546994525" />
-      <entry key="S30" value="1.9819353863087446" />
-      <entry key="S60" value="1.9909265315755147" />
-      <entry key="M2" value="1.9955342999192394" />
-      <entry key="M5" value="2.0478348178853403" />
-      <entry key="M10" value="2.450608569239942" />
-      <entry key="M15" value="3.058141197309382" />
-      <entry key="M30" value="5.924229917461735" />
-      <entry key="H1" value="18.95667882902706" />
-      <entry key="H2" value="63.715692003935914" />
-      <entry key="H4" value="182.7236742442109" />
-      <entry key="D1" value="1453.7956866904528" />
-      <entry key="W1" value="2844.005120509168" />
+      <entry key="MS100" value="1.007141322679168" />
+      <entry key="MS500" value="1.647627241778225" />
+      <entry key="S2" value="7.035173441557201" />
+      <entry key="S5" value="13.983621474058399" />
+      <entry key="S10" value="18.49981935692755" />
+      <entry key="S30" value="24.690065528718385" />
+      <entry key="S60" value="31.193362705337343" />
+      <entry key="M2" value="46.20200733697598" />
+      <entry key="M5" value="78.19277208077095" />
+      <entry key="M10" value="99.84233573139586" />
+      <entry key="M15" value="109.50560297427562" />
+      <entry key="M30" value="121.94055601912238" />
+      <entry key="H1" value="134.40811576300615" />
+      <entry key="H2" value="166.4226320642853" />
+      <entry key="H4" value="266.0797626412281" />
+      <entry key="D1" value="1510.6228860643312" />
+      <entry key="W1" value="2963.113762623912" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
       <entry key="S2" value="0.0" />
       <entry key="S5" value="0.0" />
-      <entry key="S10" value="7.183816047449278E-194" />
-      <entry key="S30" value="4.15704827273239E-65" />
-      <entry key="S60" value="6.447517563165214E-33" />
-      <entry key="M2" value="8.029643555703582E-17" />
-      <entry key="M5" value="3.6465192183075235E-7" />
-      <entry key="M10" value="6.038674183378074E-4" />
-      <entry key="M15" value="0.007147063226435358" />
-      <entry key="M30" value="0.08689235357443287" />
-      <entry key="H1" value="0.3635876496658977" />
-      <entry key="H2" value="0.9934479306964142" />
-      <entry key="H4" value="2.3095810041077143" />
-      <entry key="D1" value="11.70827368086047" />
-      <entry key="W1" value="21.55887398542691" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="1.0386632923483703E-141" />
+      <entry key="S60" value="3.2228299557196204E-71" />
+      <entry key="M2" value="5.6769974068336577E-36" />
+      <entry key="M5" value="7.973472089345085E-15" />
+      <entry key="M10" value="8.929478247850091E-8" />
+      <entry key="M15" value="1.9985604154423506E-5" />
+      <entry key="M30" value="0.0045949034402086395" />
+      <entry key="H1" value="0.0836096753293212" />
+      <entry key="H2" value="0.4763967791717644" />
+      <entry key="H4" value="1.5993556631429453" />
+      <entry key="D1" value="11.012726180803357" />
+      <entry key="W1" value="21.371074400025606" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.04512401133039352" />
-      <entry key="MS500" value="0.6038183692098802" />
-      <entry key="S2" value="1.3627624718951552" />
-      <entry key="S5" value="1.7015635166397287" />
-      <entry key="S10" value="1.8422169827185124" />
-      <entry key="S30" value="1.945361405790264" />
-      <entry key="S60" value="1.9724158084707737" />
-      <entry key="M2" value="1.9862223206714569" />
-      <entry key="M5" value="2.044094911351209" />
-      <entry key="M10" value="2.449318175623103" />
-      <entry key="M15" value="3.0639128203802324" />
-      <entry key="M30" value="6.0096474607453985" />
-      <entry key="H1" value="19.3165877405652" />
-      <entry key="H2" value="64.70179595871184" />
-      <entry key="H4" value="185.0229366989488" />
-      <entry key="D1" value="1465.4927526979934" />
-      <entry key="W1" value="2865.5612345436953" />
+      <entry key="MS100" value="0.9529080445758852" />
+      <entry key="MS500" value="1.6308538497100906" />
+      <entry key="S2" value="7.017844903014942" />
+      <entry key="S5" value="13.969814581641911" />
+      <entry key="S10" value="18.489976789264652" />
+      <entry key="S30" value="24.672981975153185" />
+      <entry key="S60" value="31.173048170702483" />
+      <entry key="M2" value="46.18547894307088" />
+      <entry key="M5" value="78.18361074264469" />
+      <entry key="M10" value="99.83716485726193" />
+      <entry key="M15" value="109.50199371879548" />
+      <entry key="M30" value="121.94295062407542" />
+      <entry key="H1" value="134.48940539979583" />
+      <entry key="H2" value="166.8944909536356" />
+      <entry key="H4" value="267.6713469773755" />
+      <entry key="D1" value="1521.624943310258" />
+      <entry key="W1" value="2984.482082299138" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -106,43 +107,43 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "JavaScript Debug.global_market_globe.html.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "Python.3_dimensional_globe.executor": "Run",
-    "Python.analytics.executor": "Run",
-    "Python.arima_forecast_diff_histogram.executor": "Run",
-    "Python.capture_golden_baseline.executor": "Run",
-    "Python.gjr_garch_sanity_check.executor": "Run",
-    "Python.kalman_arima_comparison.executor": "Run",
-    "Python.kalman_arima_comparison2.executor": "Run",
-    "Python.kalman_residuals_histogram.executor": "Run",
-    "Python.kalman_sanity_check.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.pipeline.executor": "Run",
-    "Python.predictions.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "/Users/macbookpro/PycharmProjects/Global-Market-Intelligence-3D-Globe",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
-    "settings.editor.selected.configurable": "reference.settingsdialog.project.grazie",
-    "settings.editor.splitter.proportion": "0.25583982",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;JavaScript Debug.global_market_globe.html.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.3_dimensional_globe.executor&quot;: &quot;Run&quot;,
+    &quot;Python.analytics.executor&quot;: &quot;Run&quot;,
+    &quot;Python.arima_forecast_diff_histogram.executor&quot;: &quot;Run&quot;,
+    &quot;Python.capture_golden_baseline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.gjr_garch_sanity_check.executor&quot;: &quot;Run&quot;,
+    &quot;Python.kalman_arima_comparison.executor&quot;: &quot;Run&quot;,
+    &quot;Python.kalman_arima_comparison2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.kalman_residuals_histogram.executor&quot;: &quot;Run&quot;,
+    &quot;Python.kalman_sanity_check.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.pipeline.executor&quot;: &quot;Run&quot;,
+    &quot;Python.predictions.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/macbookpro/PycharmProjects/Global-Market-Intelligence-3D-Globe&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;reference.settingsdialog.project.grazie&quot;,
+    &quot;settings.editor.splitter.proportion&quot;: &quot;0.25583982&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/globe_forecast/tests/sanity_checks" />
@@ -162,8 +163,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-PY-263.8311.194" />
-        <option value="bundled-python-sdk-bd0420dd69d0-f23a76ab2c22-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.8311.194" />
+        <option value="bundled-js-predefined-d6986cc7102b-9f26556bf277-JavaScript-PY-263.9005.85" />
+        <option value="bundled-python-sdk-a73a50669f77-05d4fc6e3bdb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-263.9005.85" />
       </set>
     </attachedChunks>
   </component>
@@ -195,7 +196,9 @@
       <workItem from="1796921704528" duration="5081000" />
       <workItem from="1797004269594" duration="6755000" />
       <workItem from="1797178974951" duration="6182000" />
-      <workItem from="1797444819618" duration="21513000" />
+      <workItem from="1797444819618" duration="21656000" />
+      <workItem from="1797995982344" duration="592000" />
+      <workItem from="1798150596890" duration="4389000" />
     </task>
     <task id="LOCAL-00001" summary="api key">
       <option name="closed" value="true" />
@@ -228,7 +231,7 @@
     <SUITE FILE_PATH="coverage/GlobalMarketPipelineProject$pipeline.coverage" NAME="pipeline Coverage Results" MODIFIED="1777831689275" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$main.coverage" NAME="main Coverage Results" MODIFIED="1783012890206" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$kalman_arima_comparison.coverage" NAME="kalman_arima_comparison Coverage Results" MODIFIED="1797183960983" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/globe_forecast/tests/sanity_checks" />
-    <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$gjr_garch_sanity_check.coverage" NAME="gjr_garch_sanity_check Coverage Results" MODIFIED="1797539184091" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/globe_forecast/tests/sanity_checks" />
+    <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$gjr_garch_sanity_check.coverage" NAME="gjr_garch_sanity_check Coverage Results" MODIFIED="1798157093677" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/globe_forecast/tests/sanity_checks" />
     <SUITE FILE_PATH="coverage/Global_Market_Intelligence_3D_Globe$pipeline.coverage" NAME="pipeline Coverage Results" MODIFIED="1778254142032" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
