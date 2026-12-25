@@ -4,16 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9b3b64f9-959a-41b3-b929-3120a84b7643" name="Changes" comment="api key">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/baseline/arima_mc.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/baseline/arima_mc.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/baseline_backtest_summary.csv" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/baseline_backtest_summary.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/hybrid/gjr_garch.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/hybrid/gjr_garch.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/fixtures/expected_baseline_output.json" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/fixtures/expected_baseline_output.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/fixtures/new_york_price_snapshot.csv" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/fixtures/new_york_price_snapshot.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/gjr_garch_sanity_check.py" beforeDir="false" afterPath="$PROJECT_DIR$/globe_forecast/tests/sanity_checks/gjr_garch_sanity_check.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
-    </list>
+    <list default="true" id="9b3b64f9-959a-41b3-b929-3120a84b7643" name="Changes" comment="api key" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -198,7 +189,7 @@
       <workItem from="1797178974951" duration="6182000" />
       <workItem from="1797444819618" duration="21656000" />
       <workItem from="1797995982344" duration="592000" />
-      <workItem from="1798150596890" duration="4389000" />
+      <workItem from="1798150596890" duration="4888000" />
     </task>
     <task id="LOCAL-00001" summary="api key">
       <option name="closed" value="true" />

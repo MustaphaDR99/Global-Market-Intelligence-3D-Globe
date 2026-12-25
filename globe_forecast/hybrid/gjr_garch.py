@@ -62,7 +62,7 @@ class GJRGarchVolatilityModel:
     def estimated_omega(self) -> float:
         """ Baseline variance floor -- what volatility would be with no recent shocks."""
         self._check_fitted()
-        return float(self._fitted_model.params["alpha[1]"])
+        return float(self._fitted_model.params["omega[1]"])
 
     @property
     def estimated_alpha(self) -> float:
