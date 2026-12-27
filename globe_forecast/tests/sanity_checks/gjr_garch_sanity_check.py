@@ -39,7 +39,7 @@ def main() -> None:
 
     print("\n --- Sanity checks ---")
     checks = {
-        "omega >= 0":                        params["omega"] > 0,
+        "omega > 0":                        params["omega"] > 0,
         "alpha >= 0":                       params["alpha"] >= 0,
         "beta >= 0":                        params["beta"] >= 0,
         "gamma >= 0 (leverage sign)":       params["gamma"] >= 0,

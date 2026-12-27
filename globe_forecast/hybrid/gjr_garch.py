@@ -58,11 +58,22 @@ class GJRGarchVolatilityModel:
         if self._fitted_model is None:
             raise RuntimeError("Call fit() before reading GRJ-GARCH parameters or forecasting.")
 
+
+    @property
+    def _scale(self) -> float:
+        """
+        Factor arch multiplied the residuals by before fitting (with rescale=True).
+        1.0 = untouched; 0.1 = fitted on residuals divided by 10.
+        """
+        self._check_fitted()
+        return float(self._fitted_model.scale)
+
     @property
     def estimated_omega(self) -> float:
-        """ Baseline variance floor -- what volatility would be with no recent shocks."""
+        """ Baseline variance floor -- what volatility would be with no recent shocks.
+            Constant part of the variance equation, in squared index points. """
         self._check_fitted()
-        return float(self._fitted_model.params["omega[1]"])
+        return float(self._fitted_model.params["omega"])  / self._scale ** 2
 
     @property
     def estimated_alpha(self) -> float:
@@ -105,7 +116,7 @@ class GJRGarchVolatilityModel:
         it against the residual to see volatility clustering.
         """
         self._check_fitted()
-        return self._fitted_model.conditional_volatility
+        return self._fitted_model.conditional_volatility / self._scale
 
     def forecast_volatility(self, horizon: int) -> np.ndarray:
         """
@@ -116,5 +127,29 @@ class GJRGarchVolatilityModel:
         forecasts = self._fitted_model.forecast(horizon=horizon, reindex=False)
         # forecasts.variance has one row and 'horizon' columns (h.1 ... h.horizon)
         variance_path = forecasts.variance.iloc[-1].to_numpy()
-        return np.sqrt(variance_path)
+        return np.sqrt(variance_path) / self._scale
 
+    def simulate_shocks(self, horizon: int, n_simulations: int, rng: np.random.Generator) -> np.ndarray:
+        """
+        Simulate daily shocks, in index points. Shape is (n_simulations, horizon).
+        In each row, a shock changes the volatility of the following days,
+        with an extra push when it is negative (gamma).
+        """
+        self._check_fitted()
+        nu = self.estimated_nu
+        # Student-t draw has variance nu/(nu - 2). Since GARCH expects variance 1,
+        # shrinking each draw.
+        to_unit_variance = np.sqrt((nu - 2.0) / nu)
+
+        def draw(size) -> np.ndarray:
+            return rng.standard_t(nu, size=size) * to_unit_variance
+
+        result = self._fitted_model.forecast(
+            horizon=horizon,
+            method="simulation",
+            simulations=n_simulations,
+            rng=draw,
+            reindex=False,
+        )
+
+        return result.simulations.residuals[-1] / self._scale
