@@ -13,6 +13,8 @@ from statsmodels.tsa.arima.model import ARIMA
 
 import numpy as np
 import pandas as pd
+
+from globe_forecast.hybrid.constant_volatility import ConstantVolatilityModel
 from globe_forecast.models.base import ForecastModel, ForecastResult, PriceSeries
 from globe_forecast.hybrid.kalman_filter import KalmanLocalLevelFilter
 from globe_forecast.hybrid.gjr_garch import GJRGarchVolatilityModel
@@ -41,6 +43,10 @@ class HybridKalmanGarchMC(ForecastModel):
         self._origin_date = None
         self._garch_model: GJRGarchVolatilityModel | None = None
 
+    def _build_volatility_model(self):
+        """The volatility stage. The control model overrides only this method."""
+        return GJRGarchVolatilityModel()
+
     def fit(self, train_prices: PriceSeries) -> None:
         """
         Stage 1: Kalman-filter the training window; see KalmanLocalLevelFilter docstring
@@ -59,7 +65,7 @@ class HybridKalmanGarchMC(ForecastModel):
         raw_residuals = self._fitted_arima.resid.dropna()
         burn_in = self._fitted_arima.loglikelihood_burn # usually 1 for ARIMA(1,1,1)
         self._arima_residuals = raw_residuals.iloc[burn_in:]
-        self._garch_model = GJRGarchVolatilityModel().fit(self._arima_residuals)
+        self._garch_model = self._build_volatility_model().fit(self._arima_residuals)
 
         self._city = train_prices.city
         self._origin_date = train_prices.dates.max().date()
@@ -99,7 +105,7 @@ class HybridKalmanGarchMC(ForecastModel):
         }
 
         return ForecastResult(
-            model_name="HybridKalmanGarchMC",
+            model_name=type(self).__name__,
             city=self._city,
             origin_date=self._origin_date,
             horizon=horizon,
